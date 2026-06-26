@@ -1,0 +1,9 @@
+site_name: ChatSage 文档
+site_url: https://ChatArch.github.io/ChatSage
+repo_url: https://github.com/ChatArch/ChatSage
+theme:
+  name: material
+  language: zh
+nav:
+  - 首页: index.md
+  - English: index.en.md
