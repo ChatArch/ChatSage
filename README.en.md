@@ -5,7 +5,7 @@
     <a href="https://github.com/ChatArch/ChatSage/actions/workflows/ci.yml">
         <img src="https://github.com/ChatArch/ChatSage/actions/workflows/ci.yml/badge.svg" alt="Tests" />
     </a>
-    <a href="https://ChatArch.github.io/ChatSage">
+    <a href="https://arch.gh.wzhecnu.cn/ChatSage/">
         <img src="https://img.shields.io/badge/docs-mkdocs-blue.svg" alt="Documentation" />
     </a>
 </div>
@@ -17,24 +17,36 @@
 
 # ChatSage
 
-ChatSage: ChatArch Python CLI package scaffold
+ChatSage is a ChatArch Python CLI package scaffold. Its public CLI is intentionally root-only until real Sage capabilities are implemented and registered.
 
 ## Quick Start
 
 ```bash
-pip install -e ".[dev]"
-chatsage hello ChatArch
-python -m pytest -q
-python -m build
+pip install ChatSage
+chatsage --help
+chatsage --version
+chatsage --tree
+chatsage --tree-brief
+```
+
+## Current CLI Tree
+
+The full and brief trees are identical while there are no business-command parameters:
+
+```text
+chatsage
+├── --help  # Show this message and exit.
+├── --version  # Show the version and exit.
+├── --tree  # Print the registered CLI tree and exit.
+└── --tree-brief  # Print the registered CLI tree without parameter signatures and exit.
 ```
 
 ## CLI Contract
 
-This template depends on `chatstyle>=0.1.0,<0.2.0` and `chatenv>=0.2.0,<0.3.0`. New commands should prefer:
-
-- `CommandSchema` / `CommandField` for inputs.
-- `add_interactive_option()` for the shared `-i/-I` switch.
-- `resolve_command_inputs()` for missing args, defaults, TTY behavior, and validation.
+- The root is explicitly named `chatsage` and exposes `--version`, `--tree`, and `--tree-brief`.
+- `chatstyle>=0.2.0,<0.3.0` renders both trees from the registered Click surface; there is no package-local renderer.
+- The scaffold `hello` demo command was removed and is not retained as a public compatibility surface.
+- The package currently has no env/profile/config behavior, so it does not depend on ChatEnv. Future configuration must use a typed provider and ChatEnv-managed storage paths.
 
 ## Layout
 
@@ -46,4 +58,4 @@ This template depends on `chatstyle>=0.1.0,<0.2.0` and `chatenv>=0.2.0,<0.3.0`. 
 
 ## Development Notes
 
-See `DEVELOP.md` and `AGENTS.md` before expanding the scaffold.
+See `DEVELOP.md`, `AGENTS.md`, and the [CLI tree documentation](docs/cli-tree.en.md) before expanding the scaffold.

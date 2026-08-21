@@ -5,7 +5,7 @@
     <a href="https://github.com/ChatArch/ChatSage/actions/workflows/ci.yml">
         <img src="https://github.com/ChatArch/ChatSage/actions/workflows/ci.yml/badge.svg" alt="Tests" />
     </a>
-    <a href="https://ChatArch.github.io/ChatSage">
+    <a href="https://arch.gh.wzhecnu.cn/ChatSage/">
         <img src="https://img.shields.io/badge/docs-mkdocs-blue.svg" alt="Documentation" />
     </a>
 </div>
@@ -17,24 +17,36 @@
 
 # ChatSage
 
-ChatSage: ChatArch Python CLI package scaffold
+ChatSage 是 ChatArch 的 Python CLI package scaffold。当前公开 CLI 保持最小的 root-only 命令面；只有真实 Sage 能力实现后才会注册业务子命令。
 
 ## 快速开始
 
 ```bash
-pip install -e ".[dev]"
-chatsage hello ChatArch
-python -m pytest -q
-python -m build
+pip install ChatSage
+chatsage --help
+chatsage --version
+chatsage --tree
+chatsage --tree-brief
+```
+
+## 当前 CLI 树
+
+当前没有业务命令参数，因此完整树和简洁树相同：
+
+```text
+chatsage
+├── --help  # Show this message and exit.
+├── --version  # Show the version and exit.
+├── --tree  # Print the registered CLI tree and exit.
+└── --tree-brief  # Print the registered CLI tree without parameter signatures and exit.
 ```
 
 ## CLI 规范
 
-这个模板默认依赖 `chatstyle>=0.1.0,<0.2.0` 和 `chatenv>=0.2.0,<0.3.0`，新的命令应优先使用：
-
-- `CommandSchema` / `CommandField` 描述输入。
-- `add_interactive_option()` 提供统一 `-i/-I`。
-- `resolve_command_inputs()` 统一缺参补问、默认值、TTY 与校验。
+- 根命令显式命名为 `chatsage`，并暴露 `--version`、`--tree` 和 `--tree-brief`。
+- `--tree` / `--tree-brief` 由 `chatstyle>=0.2.0,<0.3.0` 从真实 Click 注册面生成，不维护包内 renderer。
+- 模板遗留的 `hello` demo 命令已移除，不作为公开兼容面保留。
+- 当前包没有 env/profile/config 行为，因此不依赖 ChatEnv；未来需要配置时，应注册 typed provider，并使用 ChatEnv 管理的存储路径。
 
 ## 目录结构
 
@@ -46,4 +58,4 @@ python -m build
 
 ## 开发说明
 
-扩展脚手架前，先阅读 `DEVELOP.md` 和 `AGENTS.md`。
+扩展脚手架前，先阅读 `DEVELOP.md`、`AGENTS.md` 和 [CLI 树文档](docs/cli-tree.md)。
